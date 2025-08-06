@@ -1,20 +1,25 @@
-import type { Metadata } from "next";
+"use client";
 
+import { useState } from "react";
 import "./globals.css";
-
-export const metadata: Metadata = {
-  title: "NestQueue",
-  description: "In-house solution to manage IT tickets for the WIT pathway.",
-};
+import Navigation from "@/components/ui/navigation";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 interface Props {
   children: React.ReactNode;
 }
 
 export default function RootLayout({ children }: Readonly<Props>) {
+  const [queryClient] = useState(() => new QueryClient());
+
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <Navigation />
+        <QueryClientProvider client={queryClient}>
+          {children}
+        </QueryClientProvider>
+      </body>
     </html>
   );
 }
